@@ -1,0 +1,34 @@
+name: GitProof Cryptographic Provenance
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  notarize:
+    name: Seal Commit Tree & Stamp PR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Cryptographically Seal Repository
+        id: gitproof
+        uses: LEGEND-Rail/gitproof-action@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload Attestation Proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitproof-attestation
+          path: .gitproof/proof.json
+          retention-days: 90
