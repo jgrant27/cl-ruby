@@ -1,3 +1,5 @@
+[![GitProof: Cryptographically Sealed](https://gitproof.legendrail.com/badge.svg)](https://gitproof.legendrail.com)
+
 The implementers of existing Ruby VMs have gone the way of C, C++ and Java.
 There is another possibility. Why not implement Ruby in Common Lisp ?
 
